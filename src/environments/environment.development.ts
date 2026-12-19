@@ -1,5 +1,5 @@
 export const environment = {
     production: false,
     apiUrl: 'https://shopapi.stepacademy.ge',
-    key: 'ffb5c5a8-8fed-4300-a824-d9c71621a212'
+    key: '3b588bae-9367-4354-a0ac-3e10411b03b6'
 };
