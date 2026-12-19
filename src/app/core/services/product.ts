@@ -42,49 +42,67 @@ export class ProductService {
 
   private apiUrl = `${environment.apiUrl}/api/products`;
 
+  private headers = {
+    'X-STEP-KEY': environment.key
+  };
+
   getProducts(page: number = 1): Observable<ProductsResult> {
     return this.http.get<ProductsResponse>(
-      `${this.apiUrl}?Take=12&Page=${page}`
+      `${this.apiUrl}?Take=12&Page=${page}`,
+      { headers: this.headers }
     ).pipe(
       map(response => response.data)
     );
   }
 
   getProduct(productId: number): Observable<Product> {
-    return this.http.get<ProductResponse>(`${this.apiUrl}/${productId}`).pipe(
+    return this.http.get<ProductResponse>(
+      `${this.apiUrl}/${productId}`,
+      { headers: this.headers }
+    ).pipe(
       map(response => response.data)
     );
   }
 
-  getReviews(productId: number, page: number = 1, take: number = 12): Observable<ProductReviewsPage> {
+  getReviews(
+    productId: number,
+    page: number = 1,
+    take: number = 12
+  ): Observable<ProductReviewsPage> {
     return this.http.get<ProductReviewsResponse>(
       `${environment.apiUrl}/api/reviews/${productId}?Take=${take}&Page=${page}`,
-      { headers: { 'X-STEP-KEY': environment.key } }
-    ).pipe(map(response => response.data));
+      { headers: this.headers }
+    ).pipe(
+      map(response => response.data)
+    );
   }
 
   createReview(review: CreateReviewRequest): Observable<unknown> {
-    return this.http.post(`${environment.apiUrl}/api/reviews`, review, {
-      headers: { 'X-STEP-KEY': environment.key }
-    });
+    return this.http.post(
+      `${environment.apiUrl}/api/reviews`,
+      review,
+      { headers: this.headers }
+    );
   }
 
   updateReview(review: UpdateReviewRequest): Observable<unknown> {
-    return this.http.put(`${environment.apiUrl}/api/reviews`, review, {
-      headers: { 'X-STEP-KEY': environment.key }
-    });
+    return this.http.put(
+      `${environment.apiUrl}/api/reviews`,
+      review,
+      { headers: this.headers }
+    );
   }
 
   deleteReview(reviewId: number): Observable<unknown> {
-    return this.http.delete(`${environment.apiUrl}/api/reviews/${reviewId}`, {
-      headers: { 'X-STEP-KEY': environment.key }
-    });
+    return this.http.delete(
+      `${environment.apiUrl}/api/reviews/${reviewId}`,
+      { headers: this.headers }
+    );
   }
 
   getAllProducts(): Observable<Product[]> {
     return this.getProducts(1).pipe(
       switchMap(firstPage => {
-
         const totalPages = Math.ceil(firstPage.totalCount / 12);
 
         if (totalPages <= 1) {
@@ -102,9 +120,7 @@ export class ProductService {
             ...results.flatMap(result => result.items)
           ])
         );
-
       })
     );
   }
-
 }

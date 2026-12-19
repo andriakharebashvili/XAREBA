@@ -1,3 +1,4 @@
+
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
@@ -25,8 +26,15 @@ export class CategoryService {
 
   private apiUrl = `${environment.apiUrl}/api/categories`;
 
+  private headers = {
+    'X-STEP-KEY': environment.key
+  };
+
   getCategories(): Observable<Category[]> {
-    return this.http.get<CategoriesResponse>(this.apiUrl).pipe(
+    return this.http.get<CategoriesResponse>(
+      this.apiUrl,
+      { headers: this.headers }
+    ).pipe(
       map(response => response.data)
     );
   }
